@@ -12,9 +12,9 @@ const finish=()=>{if(live!==1)return;live=2;cancelAnimationFrame(raf);card.style
  setTimeout(()=>{if(live!==2)return;const a=box.animate([{transform:'none'},{transform:'translateY(-100%)'}],{duration:320,easing:'cubic-bezier(.7,0,.8,.4)'});a.onfinish=close;setTimeout(close,500)},small?650:900)};
 function next(){let o=[];try{o=JSON.parse(localStorage.lgplays||'[]')}catch(e){}o=Array.isArray(o)?o.filter(n=>names.includes(n)):[];const last=o.length===1?o[0]:null;let n=o.shift();
  if(!n){o=[...names].sort(()=>Math.random()-.5);n=o.shift()}if(!o.length){o=[...names].sort(()=>Math.random()-.5);if(o[0]===n)o.push(o.shift())}try{localStorage.lgplays=JSON.stringify(o)}catch(e){}return n}
-function play(which){if(still||live)return close();live=1;box.hidden=false;box.style.animation='none';card.style.transition='none';card.style.opacity=1;box.querySelector('canvas').style.opacity=1;
+function play(which){if(still||live)return close();live=1;box.hidden=false;box.style.animation='none';card.style.opacity=0;{const c=box.querySelector('canvas');c.style.transition='none';c.style.opacity=0}
  if(small)return finish();
- const go=()=>requestAnimationFrame(()=>setTimeout(()=>{if(live!==1)return;try{stage(which||next());card.style.transition='opacity .22s';card.style.opacity=0}catch(e){console.error(e);finish()}},30));
+ const go=()=>requestAnimationFrame(()=>setTimeout(()=>{if(live!==1)return;try{stage(which||next());const c=box.querySelector('canvas');c.style.transition='opacity .18s';c.style.opacity=1}catch(e){console.error(e);finish()}},30));
  if(window.THREE)return go();const s=document.createElement('script');s.src='three.min.js';s.onload=go;s.onerror=finish;document.head.append(s);setTimeout(()=>{if(!window.THREE)finish()},2500)}
 box.addEventListener('click',()=>{if(live===1)finish();else close()});
 
